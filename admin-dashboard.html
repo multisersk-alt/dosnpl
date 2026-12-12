@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | DOS Multi Services</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .media-item { background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+    .media-item img, .media-item video { width: 100%; height: 140px; object-fit: cover; }
+    .media-item .info { padding: 0.5rem; font-size: 0.85rem; }
+    .media-actions { position: absolute; top: 5px; right: 5px; }
+    .media-actions button { background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <h3>Admin Panel</h3>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="active" data-section="overview">Overview</a></li>
+        <li><a href="#" data-section="photos">Update Photos</a></li>
+        <li><a href="#" data-section="mcq">MCQ / Question Bank</a></li>
+        <li><a href="#" data-section="news">News & Announcements</a></li>
+        <li><a href="#" data-section="media">Photo & Video Gallery</a></li>
+        <li><a href="#" data-section="students">Student Management</a></li>
+        <li><a href="#" data-section="courses">Course Management</a></li>
+        <li><a href="#" data-section="materials">Study Materials</a></li>
+        <li><a href="#" data-section="tests">Mock Test Management</a></li>
+        <li><a href="#" data-section="employers">Employer Approvals</a></li>
+        <li><a href="#" data-section="jobs">Job Portal</a></li>
+        <li><a href="#" data-section="crm">CRM / Leads</a></li>
+        <li><a href="#" data-section="content">Content Management</a></li>
+        <li><a href="#" data-section="social">Social Media Links</a></li>
+        <li><a href="#" data-section="settings">Website Settings</a></li>
+        <li><a href="index.html" style="color:#ff6b6b;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">☰ Menu</button>
+      <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <p style="color:var(--text-light);">DOS Multi Services — Demo Admin Panel</p>
+      </div>
+
+      <!-- Overview -->
+      <div id="overview" class="dashboard-section">
+        <div class="stats-grid">
+          <div class="stat-card"><p>Total Students</p><h3>128</h3></div>
+          <div class="stat-card"><p>Active Courses</p><h3>8</h3></div>
+          <div class="stat-card"><p>Pending Applications</p><h3>14</h3></div>
+          <div class="stat-card"><p>New Leads</p><h3>23</h3></div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Quick Actions</h3>
+            <button class="btn btn-primary" onclick="showSection('media')">Manage Gallery</button>
+            <button class="btn btn-primary" style="margin-left:10px;" onclick="showSection('students')">View Students</button>
+            <button class="btn btn-primary" style="margin-left:10px;" onclick="showSection('crm')">CRM Leads</button>
+            <p class="mt-2"><em>All numbers are sample demonstration data.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate Settings (Accounting only) -->
+      <div id="certificate" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Accounting Certificate Settings</h3>
+            <p>Certificate is generated only for Professional Accounting Training when the student passes.</p>
+            
+            <div class="form-group">
+              <label>Passing Score (%) *</label>
+              <input type="number" id="passScore" min="1" max="100" value="50" style="max-width:120px;">
+              <small>Student must score at least this percentage to receive certificate</small>
+            </div>
+            
+            <div class="form-group">
+              <label>Certificate Template (Image)</label>
+              <input type="file" id="certTemplate" accept="image/*" onchange="previewCertTemplate(this)">
+              <img id="certPreview" style="max-width:300px; margin-top:0.5rem; display:none; border:1px solid #ddd;">
+            </div>
+            
+            <div class="form-group">
+              <label>Certificate Title</label>
+              <input type="text" id="certTitle" value="Certificate of Completion">
+            </div>
+            
+            <div class="form-group">
+              <label>Institute Name on Certificate</label>
+              <input type="text" id="certInstitute" value="DOS Multi Services Pvt. Ltd.">
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveCertSettings()">Save Certificate Rules & Template</button>
+            <p class="mt-2"><em>Settings are saved for demo. Permanent storage requires backend.</em></p>
+          </div>
+        </div>
+      </div>
+      <div id="photos" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Update Key Photos</h3>
+            <p>Upload new photos. Changes appear on the website after refresh (demo using browser storage).</p>
+            <div class="form-group">
+              <label>Founder 1 (Chhabilal Dumre)</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'founder1')">
+              <img id="preview-founder1" src="assets/images/founder-chhabilal.jpg" style="max-width:120px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <div class="form-group">
+              <label>Founder 2 (Sundar Pandey)</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'founder2')">
+              <img id="preview-founder2" src="assets/images/founder-sundar.jpg" style="max-width:120px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <div class="form-group">
+              <label>Homepage Hero Background</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'hero')">
+              <img id="preview-hero" src="assets/images/hero-bg.jpg" style="max-width:180px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <div class="form-group">
+              <label>Accounting Image</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'accounting')">
+              <img id="preview-accounting" src="assets/images/accounting-class.jpg" style="max-width:120px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <div class="form-group">
+              <label>German Image</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'german')">
+              <img id="preview-german" src="assets/images/german-class.jpg" style="max-width:120px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <div class="form-group">
+              <label>Korean Image</label>
+              <input type="file" accept="image/*" onchange="updatePhoto(this, 'korean')">
+              <img id="preview-korean" src="assets/images/korean-class.jpg" style="max-width:120px; margin-top:0.5rem; border-radius:8px;">
+            </div>
+            <p><em>Refresh About or Home page to see updated photos.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCQ Management -->
+      <div id="mcq" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>MCQ / Question Bank</h3>
+            <p>Add questions for mock tests. They will be used in the test pages.</p>
+            <div class="form-group">
+              <label>Department</label>
+              <select id="mcqDept" onchange="renderMcqList()">
+                <option value="accounting">Accounting</option>
+                <option value="german">German</option>
+                <option value="korean">Korean</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Question</label><textarea id="mcqText" rows="2"></textarea></div>
+            <div class="form-group">
+              <label>A</label><input type="text" id="opt0">
+              <label>B</label><input type="text" id="opt1">
+              <label>C</label><input type="text" id="opt2">
+              <label>D</label><input type="text" id="opt3">
+            </div>
+            <div class="form-group">
+              <label>Correct</label>
+              <select id="mcqCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+            </div>
+            <button class="btn btn-primary" onclick="addMcq()">Add Question</button>
+            <div id="mcqList" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- News Management -->
+      <div id="news" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>News & Announcements</h3>
+            <div class="form-group"><label>Title</label><input type="text" id="newsTitle"></div>
+            <div class="form-group"><label>Content</label><textarea id="newsContent" rows="3"></textarea></div>
+            <button class="btn btn-primary" onclick="addNews()">Publish</button>
+            <div id="newsList" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media Management -->
+      <div id="media" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Photo & Video Gallery Management</h3>
+            <div class="form-group">
+              <label>Upload Photos (multiple allowed)</label>
+              <input type="file" id="photoUpload" accept="image/*" multiple onchange="previewPhotos(this)">
+            </div>
+            <div class="form-group">
+              <label>Upload Video (MP4)</label>
+              <input type="file" id="videoUpload" accept="video/mp4" onchange="previewVideo(this)">
+            </div>
+            <div class="form-group">
+              <label>Or Add YouTube URL</label>
+              <input type="text" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
+              <button class="btn btn-outline" style="margin-top:0.5rem;" onclick="addYoutube()">Add YouTube</button>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="mediaCategory">
+                <option>Accounting Training</option>
+                <option>German Language</option>
+                <option>Korean Language</option>
+                <option>Classroom Activities</option>
+                <option>Student Activities</option>
+                <option>Events</option>
+                <option>Certificate Distribution</option>
+                <option>Success Stories</option>
+                <option>Office Activities</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Title / Description</label>
+              <input type="text" id="mediaTitle" placeholder="Enter title">
+            </div>
+            <button class="btn btn-primary" onclick="showNotification('Media saved locally for preview. Permanent storage requires backend.','success')">Save Media</button>
+            <p class="mt-2"><em>Local previews only. Files are not permanently stored until backend is connected.</em></p>
+          </div>
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+
+      <!-- Other sections (placeholders) -->
+      <div id="students" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Student Management</h3>
+          <table class="applicant-table">
+            <thead><tr><th>Name</th><th>Department</th><th>Course</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Demo Student 1</td><td>Accounting</td><td>NFRS</td><td>Active</td></tr>
+              <tr><td>Demo Student 2</td><td>German</td><td>A1</td><td>Active</td></tr>
+            </tbody>
+          </table>
+          <p><em>Demo data. Real student records will come from the database.</em></p>
+        </div></div>
+      </div>
+
+      <div id="courses" class="dashboard-section hidden">
+        <div class="card"><div class="card-body"><h3>Course Management</h3><p>Add / Edit / Delete courses interface ready for backend.</p></div></div>
+      </div>
+
+      <div id="materials" class="dashboard-section hidden">
+        <div class="card"><div class="card-body"><h3>Study Materials Management</h3><p>Upload and organize study materials. Connected to student materials pages.</p></div></div>
+      </div>
+
+      <div id="tests" class="dashboard-section hidden">
+        <div class="card"><div class="card-body"><h3>Mock Test & Question Bank</h3><p>Add questions, upload images/MP3, set correct answers. Admin question configuration interface ready.</p></div></div>
+      </div>
+
+      <!-- Employer Approvals -->
+      <div id="employers" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Employer Approval Requests</h3>
+            <p>Review and approve employers before they can post jobs.</p>
+            <table class="applicant-table">
+              <thead>
+                <tr><th>Company</th><th>Contact</th><th>Email</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="employersTable"></tbody>
+            </table>
+            <p class="mt-2"><em>Approved employers can post jobs. Pending requests need your approval.</em></p>
+          </div>
+        </div>
+      </div>
+        <div class="card"><div class="card-body"><h3>Job Portal Management</h3><p>Add vacancies, view applicants, update status (Shortlist / Interview / Selected / Rejected).</p></div></div>
+      </div>
+
+      <!-- CRM / Leads -->
+      <div id="crm" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Lead Management (CRM)</h3>
+            <div class="filter-bar">
+              <input type="text" id="leadSearch" placeholder="Search leads..." oninput="filterLeads()">
+              <select id="leadStatus" onchange="filterLeads()">
+                <option value="">All Statuses</option>
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Interested</option>
+                <option>Follow-up Required</option>
+                <option>Converted</option>
+                <option>Not Interested</option>
+                <option>Lost</option>
+              </select>
+              <select id="leadDept" onchange="filterLeads()">
+                <option value="">All Departments</option>
+                <option>Accounting</option>
+                <option>German</option>
+                <option>Korean</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="openLeadForm()">Add New Lead</button>
+            <table class="applicant-table" style="margin-top:1rem;">
+              <thead>
+                <tr><th>Name</th><th>Mobile</th><th>Department</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="leadsTable"></tbody>
+            </table>
+            <p class="mt-2"><em>Demo leads only. Real CRM data will be stored in the database.</em></p>
+          </div>
+        </div>
+
+        <!-- Lead Form Modal-like -->
+        <div id="leadFormBox" class="card hidden" style="margin-top:1.5rem;">
+          <div class="card-body">
+            <h3 id="leadFormTitle">Add New Lead</h3>
+            <form id="leadForm">
+              <div class="form-group"><label>Lead Name *</label><input type="text" id="leadName" required></div>
+              <div class="form-group"><label>Mobile *</label><input type="tel" id="leadMobile" required></div>
+              <div class="form-group"><label>Email</label><input type="email" id="leadEmail"></div>
+              <div class="form-group">
+                <label>Interested Department</label>
+                <select id="leadDepartment"><option>Accounting</option><option>German</option><option>Korean</option></select>
+              </div>
+              <div class="form-group"><label>Interested Course</label><input type="text" id="leadCourse"></div>
+              <div class="form-group"><label>Lead Source</label><input type="text" id="leadSource" placeholder="Facebook, Walk-in, Referral..."></div>
+              <div class="form-group"><label>Assigned Staff</label><input type="text" id="leadStaff"></div>
+              <div class="form-group"><label>Follow-up Date</label><input type="date" id="leadFollowup"></div>
+              <div class="form-group"><label>Status</label>
+                <select id="leadStatusSelect">
+                  <option>New</option><option>Contacted</option><option>Interested</option>
+                  <option>Follow-up Required</option><option>Converted</option><option>Not Interested</option><option>Lost</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Remarks</label><textarea id="leadRemarks" rows="3"></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Lead</button>
+              <button type="button" class="btn btn-outline" style="margin-left:10px;" onclick="document.getElementById('leadFormBox').classList.add('hidden')">Cancel</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Management -->
+      <div id="content" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Website Content Management</h3>
+            <div class="card-grid">
+              <div class="card"><div class="card-body">
+                <h4>Homepage Banners / Slider</h4>
+                <p>Manage hero images and admission banners.</p>
+                <button class="btn btn-primary" onclick="showNotification('Banner management interface ready','info')">Manage Banners</button>
+              </div></div>
+              <div class="card"><div class="card-body">
+                <h4>News & Events</h4>
+                <p>Add, edit, publish or unpublish news.</p>
+                <button class="btn btn-primary" onclick="showNotification('News editor ready for backend','info')">Manage News</button>
+              </div></div>
+              <div class="card"><div class="card-body">
+                <h4>Testimonials</h4>
+                <p>Add student testimonials with photo and text.</p>
+                <button class="btn btn-primary" onclick="showNotification('Testimonials manager ready','info')">Manage Testimonials</button>
+              </div></div>
+              <div class="card"><div class="card-body">
+                <h4>Success Stories</h4>
+                <p>Manage success story content.</p>
+                <button class="btn btn-primary" onclick="showNotification('Success stories editor ready','info')">Manage Stories</button>
+              </div></div>
+              <div class="card"><div class="card-body">
+                <h4>Department & Course Content</h4>
+                <p>Edit course descriptions and syllabus.</p>
+                <button class="btn btn-primary" onclick="showNotification('Content editor ready','info')">Edit Content</button>
+              </div></div>
+              <div class="card"><div class="card-body">
+                <h4>Contact & Social Links</h4>
+                <p>Update phone, email, address, and social media.</p>
+                <button class="btn btn-primary" onclick="showNotification('Settings form ready','info')">Update Contact</button>
+              </div></div>
+            </div>
+            <p class="mt-2"><em>All content management forms are prepared for backend integration. Changes are currently demonstration only.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Links -->
+      <div id="social" class="dashboard-section hidden">
+        <div class="card">
+          <div class="card-body">
+            <h3>Social Media Links</h3>
+            <p>Add or update your social media profile URLs. They will appear in the website footer.</p>
+            
+            <div class="form-group">
+              <label>Facebook</label>
+              <input type="url" id="socialFacebook" placeholder="https://facebook.com/yourpage">
+            </div>
+            <div class="form-group">
+              <label>Instagram</label>
+              <input type="url" id="socialInstagram" placeholder="https://instagram.com/yourpage">
+            </div>
+            <div class="form-group">
+              <label>YouTube</label>
+              <input type="url" id="socialYoutube" placeholder="https://youtube.com/yourchannel">
+            </div>
+            <div class="form-group">
+              <label>TikTok</label>
+              <input type="url" id="socialTiktok" placeholder="https://tiktok.com/@yourpage">
+            </div>
+            <div class="form-group">
+              <label>LinkedIn</label>
+              <input type="url" id="socialLinkedin" placeholder="https://linkedin.com/company/yourpage">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp (number or link)</label>
+              <input type="text" id="socialWhatsapp" placeholder="https://wa.me/9779857058707">
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveSocialLinks()">Save Social Links</button>
+            <p class="mt-2"><em>Links are saved for demo and will appear in the footer. Permanent storage requires backend.</em></p>
+          </div>
+        </div>
+      </div>
+        <div class="card"><div class="card-body"><h3>Website Settings</h3><p>Logo, contact information, social links, and general settings.</p></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+  <script src="js/crm.js"></script>
+</body>
+</html>

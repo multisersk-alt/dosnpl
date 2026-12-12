@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | DOS Multi Services</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="assets/images/logo-wide.png" alt="DOS Multi Services Logo" style="height:45px; width:auto; "></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We are here to help with your inquiries</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+        <div>
+          <h3>Office Location</h3>
+          <p><strong>DOS Multi Services Pvt. Ltd.</strong><br>
+          Butwal-8, Milanchowk, Rupandehi<br>
+          Lumbini Province, Nepal<br>
+          Landmark: Opposite Siddhartha Bank</p>
+          
+          <h3>Contact Details</h3>
+          <p><strong>Mobile:</strong> 9857058707<br>
+          <strong>Mobile:</strong> 9867507700<br>
+          <strong>Office:</strong> 071-531573</p>
+          <p><strong>Email:</strong> info@dosnpl.com<br>
+          <strong>Website:</strong> www.dosnpl.com</p>
+          <p><strong>Founders:</strong> 2 Co-Founders (see About page)</p>
+          
+          <div style="margin-top:2rem;">
+            <h4>Our Location</h4>
+            <div style="border-radius:8px; overflow:hidden; box-shadow:var(--shadow);">
+              <iframe 
+                src="https://maps.google.com/maps?q=Milanchowk,+Butwal,+Rupandehi,+Nepal&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="300" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <p style="margin-top:0.5rem; font-size:0.9rem; color:var(--text-light);">Butwal-8, Milanchowk, Rupandehi (Opposite Siddhartha Bank)</p>
+          </div>
+        </div>
+        <div>
+          <h3>Send Inquiry</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email">
+            </div>
+            <div class="form-group">
+              <label>Department of Interest</label>
+              <select>
+                <option>Accounting Training</option>
+                <option>German Language</option>
+                <option>Korean Language</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 DOS Multi Services Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/9779857058707" class="whatsapp-btn" target="_blank">💬</a>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (validateForm(this)) {
+        showNotification('Thank you for contacting us! We will respond soon.', 'success');
+        this.reset();
+      }
+    });
+
+    // Optional: show social links if needed
+    const social = JSON.parse(localStorage.getItem('dos_social_links') || '{}');
+    if (Object.keys(social).length > 0) {
+      console.log('Social links available:', social);
+    }
+  </script>
+</body>
+</html>

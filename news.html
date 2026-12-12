@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News & Events | DOS Multi Services</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="assets/images/logo-wide.png" alt="DOS Multi Services Logo" style="height:45px; width:auto; "></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="news.html" class="active">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>News & Announcements</h2>
+      </div>
+      <div id="newsContainer">
+        <div class="card">
+          <div class="card-body">
+            <h3>Admission Open for 2026 Batches</h3>
+            <p>New batches for Accounting, German A1, and Korean EPS starting soon. Limited seats. Contact us for details.</p>
+            <p><small>Posted: December 2026</small></p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-body">
+            <h3>German B1 Results Announced</h3>
+            <p>Congratulations to all students who successfully completed German B1 level. Certificates will be distributed soon.</p>
+            <p><small>Posted: November 2026</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; 2026 DOS Multi Services Pvt. Ltd.</p></div>
+    </div>
+  </footer>
+  <a href="https://wa.me/9779857058707" class="whatsapp-btn" target="_blank">💬</a>
+  <script src="js/main.js"></script>
+  <script>
+    // Load custom news from admin dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      const customNews = JSON.parse(localStorage.getItem('dos_news') || '[]');
+      if (customNews.length > 0) {
+        const container = document.getElementById('newsContainer');
+        container.innerHTML = customNews.map(n => `
+          <div class="card" style="margin-bottom:1.5rem;">
+            <div class="card-body">
+              <h3>${n.title}</h3>
+              <p>${n.content}</p>
+              <p><small>Posted: ${n.date}</small></p>
+            </div>
+          </div>`).join('');
+      }
+    });
+  </script>
+</body>
+</html>

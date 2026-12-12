@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | DOS Multi Services</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <h3>Student Panel</h3>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="active" data-section="overview">Overview</a></li>
+        <li><a href="#" data-section="profile">My Profile</a></li>
+        <li><a href="#" data-section="courses">My Courses</a></li>
+        <li><a href="#" data-section="materials">Study Materials</a></li>
+        <li><a href="#" data-section="tests">Mock Tests</a></li>
+        <li><a href="#" data-section="results">Exam Results</a></li>
+        <li><a href="#" data-section="performance">Performance</a></li>
+        <li><a href="#" data-section="notices">Notices</a></li>
+        <li><a href="#" data-section="certificates">Certificates</a></li>
+        <li><a href="#" data-section="settings">Settings</a></li>
+        <li><a href="index.html" style="color:#ff6b6b;">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">☰ Menu</button>
+      <div class="dashboard-header">
+        <h2>Student Dashboard</h2>
+        <p style="color:var(--text-light);">Welcome! (Demo Data)</p>
+      </div>
+
+      <!-- Overview Section -->
+      <div id="overview" class="dashboard-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p>Enrolled Courses</p>
+            <h3>2</h3>
+          </div>
+          <div class="stat-card">
+            <p>Available Mock Tests</p>
+            <h3>5</h3>
+          </div>
+          <div class="stat-card">
+            <p>Completed Exams</p>
+            <h3>3</h3>
+          </div>
+          <div class="stat-card">
+            <p>Average Marks</p>
+            <h3>78%</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>Recent Activities</h3>
+            <ul>
+              <li>Completed Accounting Mock Test - 82%</li>
+              <li>Downloaded German A1 Materials</li>
+              <li>Viewed Korean EPS Notice</li>
+            </ul>
+            <p><em>All data above is sample/demo data for demonstration only.</em></p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-body">
+            <h3>Performance Overview (Demo Chart)</h3>
+            <canvas id="performanceChart" width="400" height="200" style="max-width:100%;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other sections (hidden by default) -->
+      <div id="profile" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>My Profile</h3>
+          <p><strong>Name:</strong> Demo Student</p>
+          <p><strong>Email:</strong> student@demo.com</p>
+          <p><strong>Department:</strong> Accounting</p>
+          <p><strong>Course:</strong> NFRS Professional Accounting</p>
+          <p><em>Profile editing will be available after backend connection.</em></p>
+        </div></div>
+      </div>
+
+      <div id="courses" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>My Courses</h3>
+          <p>1. NFRS Accounting Training - In Progress</p>
+          <p>2. German A1 - Enrolled</p>
+        </div></div>
+      </div>
+
+      <div id="materials" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Study Materials</h3>
+          <p>Access materials from the Study Materials pages. (Links will be added in Phase 3)</p>
+        </div></div>
+      </div>
+
+      <div id="tests" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Mock Tests</h3>
+          <p>Available tests will appear here. (Interactive engine in Phase 3)</p>
+        </div></div>
+      </div>
+
+      <div id="results" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Exam Results</h3>
+          <p>Demo: Accounting Mock - 82% | German Practice - 75%</p>
+        </div></div>
+      </div>
+
+      <div id="performance" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Performance</h3>
+          <p>Detailed performance charts and analysis (demo).</p>
+        </div></div>
+      </div>
+
+      <div id="notices" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Notices</h3>
+          <p>New batch starting next week. Check announcements regularly.</p>
+        </div></div>
+      </div>
+
+      <div id="certificates" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Certificates</h3>
+          <div id="certStatus">
+            <p>No certificate earned yet. Complete the Accounting mock test with a passing score to receive your certificate.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div id="settings" class="dashboard-section hidden">
+        <div class="card"><div class="card-body">
+          <h3>Settings</h3>
+          <p>Account settings interface ready for backend.</p>
+        </div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/student-dashboard.js"></script>
+</body>
+</html>

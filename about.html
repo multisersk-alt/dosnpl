@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | DOS Multi Services Pvt. Ltd.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="assets/images/logo-wide.png" alt="DOS Multi Services Logo" style="height:45px; width:auto; "></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>About DOS Multi Services Pvt. Ltd.</h2>
+      </div>
+      <p>DOS Multi Services Pvt. Ltd. is a professional educational institute based in Butwal, Nepal, dedicated to providing high-quality training in Accounting, German Language, and Korean Language.</p>
+      
+      <h3>Our Mission</h3>
+      <p>To empower students with practical skills and knowledge that lead to successful careers in accounting, international language proficiency, and overseas employment opportunities.</p>
+
+      <h3>Our Founders</h3>
+      <p>Meet the founders of DOS Multi Services Pvt. Ltd.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-img" style="height:280px; overflow:hidden;">
+            <img id="founder1-img" src="assets/images/founder-chhabilal.jpg" alt="Chhabilal Dumre" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+          </div>
+          <div class="card-body">
+            <h3 id="founder1-name">Chhabilal Dumre</h3>
+            <p><strong>Education:</strong> <span id="founder1-edu">Education details</span></p>
+            <p><strong>Profession:</strong> <span id="founder1-prof">Co-Founder</span></p>
+            <div class="form-group" style="margin-top:1rem;">
+              <label>Upload Photo (Preview)</label>
+              <input type="file" accept="image/*" onchange="previewFounder(this, 'founder1-img')">
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img" style="height:280px; overflow:hidden;">
+            <img id="founder2-img" src="assets/images/founder-sundar.jpg" alt="Sundar Pandey" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+          </div>
+          <div class="card-body">
+            <h3 id="founder2-name">Sundar Pandey</h3>
+            <p><strong>Education:</strong> <span id="founder2-edu">Education details</span></p>
+            <p><strong>Profession:</strong> <span id="founder2-prof">Co-Founder</span></p>
+            <div class="form-group" style="margin-top:1rem;">
+              <label>Upload Photo (Preview)</label>
+              <input type="file" accept="image/*" onchange="previewFounder(this, 'founder2-img')">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Company Information</h3>
+      <ul>
+        <li><strong>Founders:</strong> Chhabilal Dumre & Sundar Pandey</li>
+        <li><strong>Registration No.:</strong> 290379</li>
+        <li><strong>PAN:</strong> 610280300</li>
+        <li><strong>Address:</strong> Butwal-8, Milanchowk, Rupandehi, Lumbini Province, Nepal (Opposite Siddhartha Bank)</li>
+        <li><strong>Contact:</strong> 9857058707 | 9867507700 | Office: 071-531573</li>
+        <li><strong>Email:</strong> info@dosnpl.com</li>
+        <li><strong>Website:</strong> www.dosnpl.com</li>
+      </ul>
+
+      <h3>Why Students Choose Us</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-body"><h4>Experienced Faculty</h4><p>Industry professionals as instructors</p></div></div>
+        <div class="card"><div class="card-body"><h4>Practical Approach</h4><p>Real software and examination practice</p></div></div>
+        <div class="card"><div class="card-body"><h4>Career Guidance</h4><p>CV, interview, and job support</p></div></div>
+        <div class="card"><div class="card-body"><h4>Modern Facilities</h4><p>Well-equipped classrooms and materials</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 DOS Multi Services Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/9779857058707" class="whatsapp-btn" target="_blank">💬</a>
+  <script src="js/main.js"></script>
+  <script>
+    function previewFounder(input, imgId) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById(imgId).src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+        showNotification('Photo preview updated. Permanent save requires backend.', 'success');
+      }
+    }
+
+    // Load custom photos from admin dashboard (localStorage demo)
+    document.addEventListener('DOMContentLoaded', function() {
+      const f1 = localStorage.getItem('dos_photo_founder1');
+      const f2 = localStorage.getItem('dos_photo_founder2');
+      if (f1) document.getElementById('founder1-img').src = f1;
+      if (f2) document.getElementById('founder2-img').src = f2;
+    });
+  </script>
+</body>
+</html>
