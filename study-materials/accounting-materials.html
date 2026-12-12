@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounting Study Materials | DOS Multi Services</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/exam.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../assets/images/logo-wide.png" alt="DOS Logo" style="height:45px; "></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../departments/accounting.html">Accounting</a></li>
+        <li><a href="../student-dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Accounting Study Materials</h2>
+        <p>Notes, Excel, Tally, Taxation and more</p>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="search" placeholder="Search materials..." oninput="filterMaterials()">
+        <select id="category" onchange="filterMaterials()">
+          <option value="">All Categories</option>
+          <option value="notes">Accounting Notes</option>
+          <option value="excel">Excel Materials</option>
+          <option value="tally">Tally Materials</option>
+          <option value="swastik">Swastik Materials</option>
+          <option value="tax">Taxation Materials</option>
+          <option value="ai">AI for Accountants</option>
+        </select>
+      </div>
+      <div class="materials-grid" id="materialsGrid">
+        <!-- Cards populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const materials = [
+      { title: "Accounting Fundamentals Notes", category: "notes", type: "PDF" },
+      { title: "Advanced Excel for Accounts", category: "excel", type: "PDF" },
+      { title: "Tally Prime Complete Guide", category: "tally", type: "PDF" },
+      { title: "Swastik Accounting Tutorial", category: "swastik", type: "Video" },
+      { title: "PAN VAT Taxation Notes", category: "tax", type: "PDF" },
+      { title: "AI Tools for Accountants", category: "ai", type: "PDF" }
+    ];
+
+    function renderMaterials(list) {
+      document.getElementById('materialsGrid').innerHTML = list.map(m => `
+        <div class="material-card">
+          <div class="card-body">
+            <h4>${m.title}</h4>
+            <p>Type: ${m.type}</p>
+            <button class="btn btn-primary" onclick="showNotification('Download prepared for backend authentication','info')">Download</button>
+            <button class="btn btn-outline" style="margin-left:5px;" onclick="showNotification('Preview interface ready','info')">Preview</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function filterMaterials() {
+      const search = document.getElementById('search').value.toLowerCase();
+      const cat = document.getElementById('category').value;
+      const filtered = materials.filter(m => 
+        m.title.toLowerCase().includes(search) && (!cat || m.category === cat)
+      );
+      renderMaterials(filtered);
+    }
+
+    renderMaterials(materials);
+  </script>
+</body>
+</html>

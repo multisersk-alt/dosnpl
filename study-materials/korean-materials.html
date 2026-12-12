@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korean Study Materials | DOS Multi Services</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/exam.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><img src="../assets/images/logo-wide.png" alt="DOS Logo" style="height:45px; "></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../departments/korean.html">Korean</a></li>
+        <li><a href="../student-dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Korean EPS-TOPIK Materials</h2>
+        <p>Grammar, Vocabulary, Listening, Reading & Videos</p>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="search" placeholder="Search materials..." oninput="filterMaterials()">
+        <select id="category" onchange="filterMaterials()">
+          <option value="">All</option>
+          <option value="notes">EPS-UBT Notes</option>
+          <option value="grammar">Grammar</option>
+          <option value="vocab">Vocabulary</option>
+          <option value="reading">Reading</option>
+          <option value="listening">Listening</option>
+          <option value="video">Videos</option>
+        </select>
+      </div>
+      <div class="materials-grid" id="materialsGrid"></div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const materials = [
+      { title: "EPS-UBT Complete Notes", category: "notes", type: "PDF" },
+      { title: "Korean Grammar Guide", category: "grammar", type: "PDF" },
+      { title: "Essential Vocabulary List", category: "vocab", type: "PDF" },
+      { title: "Listening Practice MP3s", category: "listening", type: "Audio" },
+      { title: "Reading Passages", category: "reading", type: "PDF" },
+      { title: "Video Lessons Series", category: "video", type: "Video" }
+    ];
+
+    function renderMaterials(list) {
+      document.getElementById('materialsGrid').innerHTML = list.map(m => `
+        <div class="material-card">
+          <div class="card-body">
+            <h4>${m.title}</h4>
+            <p>Type: ${m.type}</p>
+            <button class="btn btn-primary" onclick="showNotification('Protected download ready for backend','info')">Download</button>
+            ${m.type === 'Audio' ? '<audio controls style="width:100%; margin-top:0.5rem;"></audio>' : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function filterMaterials() {
+      const search = document.getElementById('search').value.toLowerCase();
+      const cat = document.getElementById('category').value;
+      const filtered = materials.filter(m => m.title.toLowerCase().includes(search) && (!cat || m.category === cat));
+      renderMaterials(filtered);
+    }
+    renderMaterials(materials);
+  </script>
+</body>
+</html>
