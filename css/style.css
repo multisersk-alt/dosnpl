@@ -415,7 +415,64 @@ a:hover { color: var(--primary); }
   margin-bottom: 0.5rem;
 }
 
-/* Footer */
+/* Announcement Ticker */
+.announcement-ticker {
+  background: #06466A;
+  color: white;
+  height: 36px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  padding: 0 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ticker-item a {
+  color: #38BDF8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ticker-item a:hover {
+  text-decoration: underline;
+}
+
+.ticker-sep {
+  color: #38BDF8;
+  margin: 0 0.5rem;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+@media (max-width: 768px) {
+  .announcement-ticker { height: 32px; font-size: 0.75rem; }
+  .ticker-track { animation-duration: 30s; }
+}
 .footer {
   background: var(--header-bg);
   color: white;
@@ -446,11 +503,45 @@ a:hover { color: var(--primary); }
   opacity: 0.8;
 }
 
-/* WhatsApp Button */
-.whatsapp-btn {
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.social-icons a:hover { transform: translateY(-2px); }
+.social-icons a.facebook:hover { background: #1877f2; }
+.social-icons a.instagram:hover { background: #e4405f; }
+.social-icons a.youtube:hover { background: #ff0000; }
+.social-icons a.tiktok:hover { background: #010101; }
+.social-icons a.whatsapp:hover { background: #25d366; }
+
+.social-icons svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Single WhatsApp Chat Button with Menu */
+.whatsapp-container {
   position: fixed;
   bottom: 20px;
   right: 20px;
+  z-index: 999;
+}
+
+.whatsapp-main-btn {
   background: #25d366;
   color: white;
   width: 60px;
@@ -460,14 +551,53 @@ a:hover { color: var(--primary); }
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  box-shadow: var(--shadow);
-  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  cursor: pointer;
+  border: none;
   transition: var(--transition);
 }
 
-.whatsapp-btn:hover {
-  transform: scale(1.1);
-  color: white;
+.whatsapp-main-btn:hover {
+  transform: scale(1.08);
+}
+
+.whatsapp-menu {
+  display: none;
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  min-width: 220px;
+  overflow: hidden;
+}
+
+.whatsapp-menu.active {
+  display: block;
+}
+
+.whatsapp-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.whatsapp-menu a:last-child {
+  border-bottom: none;
+}
+
+.whatsapp-menu a:hover {
+  background: #f0fdf4;
+}
+
+.whatsapp-menu .wa-icon {
+  font-size: 1.3rem;
 }
 
 /* Forms */

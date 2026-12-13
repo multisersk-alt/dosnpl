@@ -1,0 +1,75 @@
+# DOS Multi Services - cPanel Go-Live Guide
+
+## Pre-Deployment Checklist
+
+### 1. cPanel Requirements
+- PHP 8.2 or higher
+- MySQL 8.0 or MariaDB 10.4+
+- File Manager or FTP access
+- phpMyAdmin access
+
+### 2. Files to Upload
+Upload the entire `dos-multi-services` folder contents to `public_html/` (or your domain root).
+
+### 3. Database Setup
+1. cPanel → MySQL Databases → Create database (e.g. `user_dos`)
+2. Create database user with strong password
+3. Add user to database with ALL PRIVILEGES
+4. phpMyAdmin → Select database → Import → Upload `sql/dos_database.sql`
+5. Then import `sql/mock_test_tables.sql`
+
+### 4. Configuration
+1. Copy `config/config.example.php` to `config/config.php`
+2. Edit with your details:
+
+```php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'user_dos');           // your database name
+define('DB_USER', 'user_dosuser');       // your database user
+define('DB_PASS', 'YourStrongPassword'); // your password
+define('SITE_URL', 'https://yourdomain.com');
+```
+
+### 5. Folder Permissions
+Set via cPanel File Manager:
+- `uploads/` and all subfolders: **755**
+- `config/config.php`: **644**
+
+### 6. Default Login
+**Admin Panel:** yourdomain.com/admin/login.php
+- Email: `admin@dosnpl.com`
+- Password: `Admin@123`
+
+**CHANGE THIS PASSWORD IMMEDIATELY after first login.**
+
+### 7. Security Hardening
+- Set `display_errors` to `0` in `config/config.php` for production
+- Ensure HTTPS is enabled (cPanel SSL)
+- The `uploads/.htaccess` blocks PHP execution
+
+### 8. Testing Checklist
+- [ ] Homepage loads
+- [ ] Admin login works
+- [ ] Student registration works
+- [ ] Contact form saves to database
+- [ ] Create a mock test in Admin
+- [ ] Add questions to Question Bank
+- [ ] Student can start and submit exam
+- [ ] Results are saved
+- [ ] File uploads work (team photos, question images)
+
+### 9. Important Notes
+- Existing HTML pages continue to work
+- PHP files handle authentication and database
+- All passwords are hashed
+- All database queries use prepared statements
+- Mock test answers and results are stored permanently
+
+### 10. Support Files
+- `sql/dos_database.sql` — Main database
+- `sql/mock_test_tables.sql` — Mock test tables
+- `BACKEND-README.md` — Detailed backend docs
+- `config/config.example.php` — Configuration template
+
+---
+**DOS Multi Services Pvt. Ltd. | Ready for cPanel Deployment**

@@ -228,7 +228,13 @@
   </footer>
 
   <!-- WhatsApp Button -->
-  <a href="https://wa.me/9779857058707" class="whatsapp-btn" target="_blank" title="WhatsApp Inquiry">💬</a>
+  <div class="whatsapp-container">
+    <button class="whatsapp-main-btn" onclick="document.getElementById('waMenu').classList.toggle('active')">💬</button>
+    <div class="whatsapp-menu" id="waMenu">
+      <a href="https://wa.me/9779867507700" target="_blank"><span class="wa-icon">💬</span> 9867507700</a>
+      <a href="https://wa.me/9779857058707" target="_blank"><span class="wa-icon">💬</span> 9857058707</a>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
   <script>
