@@ -4,20 +4,23 @@
 */
 
 :root {
-  --primary: #0a2540;
-  --primary-dark: #061a2d;
-  --secondary: #2e7d32;
-  --secondary-light: #4caf50;
-  --accent: #1976d2;
-  --text: #333333;
-  --text-light: #666666;
-  --bg: #ffffff;
-  --bg-light: #f8f9fa;
-  --bg-gray: #e9ecef;
-  --border: #dee2e6;
-  --success: #28a745;
-  --warning: #ffc107;
-  --danger: #dc3545;
+  --primary: #EB2030;        /* Exact DOS logo red */
+  --primary-dark: #C4121E;   /* Darker red for hover */
+  --header-bg: #273F71;      /* Matched to logo background for seamless blend */
+  --header-hover: #06466A;   /* Darker blue for hover */
+  --header-accent: #38BDF8;  /* Light blue accent for hover/active */
+  --secondary: #1B3A4B;      /* Deep navy for headings & contrast */
+  --secondary-light: #2E7D32; /* Professional green accent for success/CTA */
+  --accent: #EB2030;
+  --text: #263445;
+  --text-light: #64748B;
+  --bg: #FFFFFF;
+  --bg-light: #F5F8FC;
+  --bg-gray: #E9ECEF;
+  --border: #DEE2E6;
+  --success: #2E9B57;
+  --warning: #FFC107;
+  --danger: #DC3545;
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   --radius: 8px;
   --transition: all 0.3s ease;
@@ -62,40 +65,142 @@ a {
 
 a:hover { color: var(--primary); }
 
-/* Navigation */
+/* Navigation - Dark sky blue */
 .navbar {
-  background: var(--primary);
-  color: white;
-  padding: 1rem 0;
+  background: var(--header-bg);
+  color: #FFFFFF;
+  padding: 0;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: var(--shadow);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  height: 64px;
 }
 
 .nav-container {
-  max-width: 1200px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;
+  height: 64px;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  width: 160px;
+  height: 56px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.logo img {
+  height: 56px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.nav-menu a {
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 0.5rem 0.65rem;
+  position: relative;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
 .logo img {
-  height: 45px;
+  height: 56px;
   width: auto;
-  max-width: 180px;
+  max-width: 165px;
   object-fit: contain;
+  object-position: left center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.nav-menu a {
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 0.45rem 0.6rem;
+  position: relative;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+
+.logo img {
+  height: 64px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.logo-text {
+  display: none !important;
+}
+
+.logo-text span:first-child {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #FFFFFF;
+}
+
+.logo-text span:last-child {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  opacity: 1;
 }
 
 .nav-menu {
@@ -105,45 +210,49 @@ a:hover { color: var(--primary); }
 }
 
 .nav-menu a {
-  color: white;
+  color: #FFFFFF;
   font-weight: 500;
-  padding: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
   position: relative;
+  border-radius: 4px;
 }
 
 .nav-menu a:hover,
 .nav-menu a.active {
-  color: var(--secondary-light);
+  color: #FFFFFF;
+  background: rgba(56, 189, 248, 0.2);
 }
 
 .nav-menu a::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
+  bottom: 2px;
+  left: 0.75rem;
+  right: 0.75rem;
   height: 2px;
-  background: var(--secondary-light);
+  background: var(--header-accent);
+  transform: scaleX(0);
   transition: var(--transition);
 }
 
 .nav-menu a:hover::after,
 .nav-menu a.active::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 .mobile-toggle {
   display: none;
   background: none;
   border: none;
-  color: white;
-  font-size: 1.5rem;
+  color: #FFFFFF;
+  font-size: 1.6rem;
   cursor: pointer;
+  margin-left: auto;
 }
 
-/* Hero Section - Enhanced */
+/* Hero Section - No overlay, natural photo */
 .hero {
-  background: linear-gradient(rgba(10, 37, 64, 0.75), rgba(10, 37, 64, 0.6)), url('../assets/images/hero-bg.jpg') center/cover no-repeat;
+  background: url('../assets/images/hero-bg.jpg') center/cover no-repeat;
   color: white;
   padding: 6rem 0 5rem;
   text-align: center;
@@ -157,7 +266,7 @@ a:hover { color: var(--primary); }
   color: white;
   font-size: 3.2rem;
   margin-bottom: 1rem;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
   letter-spacing: -0.5px;
 }
 
@@ -168,6 +277,7 @@ a:hover { color: var(--primary); }
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
 }
 
 .hero .btn {
@@ -214,12 +324,12 @@ a:hover { color: var(--primary); }
 }
 
 .btn-primary {
-  background: var(--secondary);
+  background: var(--primary);
   color: white;
 }
 
 .btn-primary:hover {
-  background: var(--secondary-light);
+  background: var(--primary-dark);
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
@@ -264,7 +374,7 @@ a:hover { color: var(--primary); }
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: var(--secondary);
+  background: var(--primary);
 }
 
 /* Cards */
@@ -307,7 +417,7 @@ a:hover { color: var(--primary); }
 
 /* Footer */
 .footer {
-  background: var(--primary);
+  background: var(--header-bg);
   color: white;
   padding: 3rem 0 1rem;
 }
@@ -319,7 +429,7 @@ a:hover { color: var(--primary); }
 
 .footer a:hover {
   opacity: 1;
-  color: var(--secondary-light);
+  color: #38BDF8;
 }
 
 .footer-grid {

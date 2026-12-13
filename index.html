@@ -13,12 +13,12 @@
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo">
-        <img src="assets/images/logo-wide.png" alt="DOS Multi Services Logo" style="height:45px; width:auto; ">
-      </a>
+        <img src="assets/images/logo-header.png" alt="DOS Logo"></a>
       <button class="mobile-toggle">☰</button>
       <ul class="nav-menu">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="our-team.html">Our Team</a></li>
         <li><a href="departments.html">Departments</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="success-stories.html">Success Stories</a></li>
@@ -40,7 +40,7 @@
   </section>
 
   <!-- Admission Banner -->
-  <section class="section" style="background: var(--secondary); color: white; text-align: center; padding: 2rem 0;">
+  <section class="section" style="background: var(--primary); color: white; text-align: center; padding: 2rem 0;">
     <div class="container">
       <h2 style="color:white;">Admission Open 2026</h2>
       <p>Limited seats available in Accounting, German, and Korean Language courses. Enroll today!</p>
@@ -119,7 +119,21 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- OUR TEAM Section -->
+  <section class="section" style="background: var(--bg-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2>OUR TEAM</h2>
+        <p>Meet the dedicated professionals behind DOS Multi Services. Our experienced team is committed to providing quality education, professional training and career guidance.</p>
+      </div>
+      <div class="card-grid" id="homeTeamGrid">
+        <!-- Team members loaded by JS -->
+      </div>
+      <div class="text-center mt-2">
+        <a href="our-team.html" class="btn btn-primary">Meet Our Full Team</a>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
       <div class="section-title">
@@ -139,7 +153,8 @@
           <strong>Website:</strong> www.dosnpl.com</p>
           <div style="margin-top:1rem; border-radius:8px; overflow:hidden;">
             <iframe 
-              src="https://maps.google.com/maps?q=Milanchowk,+Butwal,+Rupandehi,+Nepal&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              id="dosMapHome"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14131.558758557881!2d83.44691482186272!3d27.689804077922364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399687bcf1ee0281%3A0xa7fc60abf1568513!2sDOS%20Multi%20Services%20PVT.LTD.!5e0!3m2!1sen!2snp!4v1797125584613!5m2!1sen!2snp" 
               width="100%" 
               height="200" 
               style="border:0;" 
@@ -183,7 +198,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/images/logo-wide.png" alt="DOS Multi Services" style="max-width:200px; height:auto; margin-bottom:1rem;">
+          <img src="assets/images/logo-header.png" alt="DOS Multi Services" style="max-width:200px; height:auto; margin-bottom:1rem;">
           <p>Professional Educational Institute for Accounting, German, and Korean Language training in Butwal, Nepal.</p>
         </div>
         <div>
@@ -229,7 +244,7 @@
     document.addEventListener('DOMContentLoaded', function() {
       const hero = localStorage.getItem('dos_photo_hero');
       if (hero) {
-        document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(10, 37, 64, 0.75), rgba(10, 37, 64, 0.6)), url('${hero}')`;
+        document.querySelector('.hero').style.backgroundImage = `url('${hero}')`;
       }
       const acc = localStorage.getItem('dos_photo_accounting');
       const ger = localStorage.getItem('dos_photo_german');
@@ -251,6 +266,28 @@
         if (social.linkedin) html += `<a href="${social.linkedin}" target="_blank" style="color:white; font-size:1.4rem;" title="LinkedIn">💼</a>`;
         if (social.whatsapp) html += `<a href="${social.whatsapp}" target="_blank" style="color:white; font-size:1.4rem;" title="WhatsApp">💬</a>`;
         socialContainer.innerHTML = html || '<span style="opacity:0.7;">Add links in Admin Dashboard</span>';
+      }
+
+      // Load team members for homepage
+      const team = JSON.parse(localStorage.getItem('dos_team') || '[]')
+        .filter(m => m.status === 'active')
+        .sort((a, b) => a.order - b.order)
+        .slice(0, 4);
+      const grid = document.getElementById('homeTeamGrid');
+      if (grid) {
+        grid.innerHTML = team.map(m => `
+          <div class="card">
+            <div class="card-img" style="height:220px; overflow:hidden;">
+              <img src="${m.photo || 'assets/images/logo-circular.jpg'}" alt="${m.name}" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="card-body text-center">
+              <h3>${m.name}</h3>
+              <p style="color:var(--primary); font-weight:600;">${m.designation}</p>
+              <p><small>${m.department}</small></p>
+              <p>${m.bio ? m.bio.substring(0, 100) + (m.bio.length > 100 ? '...' : '') : ''}</p>
+            </div>
+          </div>
+        `).join('') || '<p class="text-center">Team profiles will appear here once added from the Admin Dashboard.</p>';
       }
     });
   </script>

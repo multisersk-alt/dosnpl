@@ -17,7 +17,35 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
-// Employer Approvals
+// Google Map Settings
+function saveMapSettings() {
+  const embed = document.getElementById('mapEmbed').value.trim();
+  const directions = document.getElementById('mapDirections').value.trim();
+  const height = document.getElementById('mapHeight').value || 350;
+
+  if (!embed.includes('google.com/maps')) {
+    showNotification('Please enter a valid Google Maps embed URL', 'error');
+    return;
+  }
+
+  const settings = { embed, directions, height };
+  localStorage.setItem('dos_map_settings', JSON.stringify(settings));
+  showNotification('Map settings saved. Refresh Contact page to see changes.', 'success');
+
+  // Preview
+  document.getElementById('mapPreview').innerHTML = `
+    <iframe src="${embed}" width="100%" height="${height}" style="border:0;" loading="lazy"></iframe>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const saved = JSON.parse(localStorage.getItem('dos_map_settings') || 'null');
+  if (saved) {
+    if (saved.embed) document.getElementById('mapEmbed').value = saved.embed;
+    if (saved.directions) document.getElementById('mapDirections').value = saved.directions;
+    if (saved.height) document.getElementById('mapHeight').value = saved.height;
+  }
+});
 function renderEmployers() {
   const tbody = document.getElementById('employersTable');
   if (!tbody) return;

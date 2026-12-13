@@ -10,7 +10,7 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="logo"><img src="assets/images/logo-wide.png" alt="DOS Multi Services Logo" style="height:45px; width:auto; "></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo-header.png" alt="DOS Logo"></a>
       <button class="mobile-toggle">☰</button>
       <ul class="nav-menu">
         <li><a href="index.html">Home</a></li>
@@ -47,16 +47,25 @@
             <h4>Our Location</h4>
             <div style="border-radius:8px; overflow:hidden; box-shadow:var(--shadow);">
               <iframe 
-                src="https://maps.google.com/maps?q=Milanchowk,+Butwal,+Rupandehi,+Nepal&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                id="dosMap"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14131.558758557881!2d83.44691482186272!3d27.689804077922364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399687bcf1ee0281%3A0xa7fc60abf1568513!2sDOS%20Multi%20Services%20PVT.LTD.!5e0!3m2!1sen!2snp!4v1797125584613!5m2!1sen!2snp" 
                 width="100%" 
-                height="300" 
+                height="350" 
                 style="border:0;" 
                 allowfullscreen="" 
                 loading="lazy" 
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
             </div>
-            <p style="margin-top:0.5rem; font-size:0.9rem; color:var(--text-light);">Butwal-8, Milanchowk, Rupandehi (Opposite Siddhartha Bank)</p>
+            <div style="margin-top:1rem; display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="https://maps.google.com/?q=DOS+Multi+Services+PVT.LTD,+Butwal" target="_blank" class="btn btn-primary">Get Directions</a>
+              <a href="https://www.google.com/maps/place/DOS+Multi+Services+PVT.LTD./@27.6898041,83.4469148,15z" target="_blank" class="btn btn-outline" style="color:var(--primary); border-color:var(--primary);">View Larger Map</a>
+            </div>
+            <p style="margin-top:0.75rem; font-size:0.95rem;">
+              <strong>DOS Multi Services Pvt. Ltd.</strong><br>
+              Butwal-8, Milanchowk, Rupandehi<br>
+              Lumbini Province, Nepal (Opposite Siddhartha Bank)
+            </p>
           </div>
         </div>
         <div>
@@ -113,10 +122,14 @@
       }
     });
 
-    // Optional: show social links if needed
-    const social = JSON.parse(localStorage.getItem('dos_social_links') || '{}');
-    if (Object.keys(social).length > 0) {
-      console.log('Social links available:', social);
+    // Load custom map settings from admin
+    const mapSettings = JSON.parse(localStorage.getItem('dos_map_settings') || 'null');
+    if (mapSettings && mapSettings.embed) {
+      const map = document.getElementById('dosMap');
+      if (map) {
+        map.src = mapSettings.embed;
+        if (mapSettings.height) map.height = mapSettings.height;
+      }
     }
   </script>
 </body>

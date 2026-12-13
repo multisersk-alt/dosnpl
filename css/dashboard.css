@@ -85,13 +85,14 @@
 
 .sidebar-toggle {
   display: none;
-  background: var(--primary);
+  background: var(--header-bg);
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
   border-radius: var(--radius);
   cursor: pointer;
   margin-bottom: 1rem;
+  font-size: 1rem;
 }
 
 @media (max-width: 768px) {

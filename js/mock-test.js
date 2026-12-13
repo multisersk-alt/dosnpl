@@ -229,8 +229,8 @@ function generateCertificate(score) {
     <head><title>Certificate</title>
     <style>
       body { font-family: 'Georgia', serif; text-align: center; padding: 40px; background: #f9f9f9; }
-      .cert { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border: 10px solid #0a2540; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
-      h1 { color: #0a2540; font-size: 2.5rem; }
+      .cert { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border: 10px solid #EB2030; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+      h1 { color: #EB2030; font-size: 2.5rem; }
       h2 { color: #2e7d32; }
       .score { font-size: 1.5rem; margin: 20px 0; }
     </style>

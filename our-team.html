@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | DOS Multi Services</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo-header.png" alt="DOS Logo"></a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="our-team.html" class="active">Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>OUR TEAM</h2>
+        <p>Meet the dedicated professionals behind DOS Multi Services.</p>
+      </div>
+      <div class="card-grid" id="fullTeamGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; 2026 DOS Multi Services Pvt. Ltd.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const team = JSON.parse(localStorage.getItem('dos_team') || '[]')
+      .filter(m => m.status === 'active')
+      .sort((a, b) => a.order - b.order);
+    document.getElementById('fullTeamGrid').innerHTML = team.map(m => `
+      <div class="card">
+        <div class="card-img" style="height:240px; overflow:hidden;">
+          <img src="${m.photo || 'assets/images/logo-circular.jpg'}" alt="${m.name}" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="card-body">
+          <h3>${m.name}</h3>
+          <p style="color:var(--primary); font-weight:600;">${m.designation}</p>
+          <p><strong>Department:</strong> ${m.department}</p>
+          ${m.qualification ? `<p><strong>Qualification:</strong> ${m.qualification}</p>` : ''}
+          ${m.experience ? `<p><strong>Experience:</strong> ${m.experience}</p>` : ''}
+          <p>${m.bio || ''}</p>
+          ${m.phone ? `<p>📞 ${m.phone}</p>` : ''}
+          ${m.email ? `<p>✉️ ${m.email}</p>` : ''}
+          <div style="margin-top:0.5rem;">
+            ${m.facebook ? `<a href="${m.facebook}" target="_blank">Facebook</a> ` : ''}
+            ${m.linkedin ? `<a href="${m.linkedin}" target="_blank">LinkedIn</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('') || '<p class="text-center">No active team members yet. Add them from the Admin Dashboard.</p>';
+  </script>
+</body>
+</html>

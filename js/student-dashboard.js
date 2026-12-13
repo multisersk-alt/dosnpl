@@ -67,7 +67,7 @@ function generateCertificate(score) {
   const win = window.open('', '_blank');
   win.document.write(`
     <html><head><title>Certificate</title>
-    <style>body{font-family:Georgia,serif;text-align:center;padding:40px;} .cert{max-width:800px;margin:auto;background:white;padding:40px;border:10px solid #0a2540;} h1{color:#0a2540;} h2{color:#2e7d32;}</style>
+    <style>body{font-family:Georgia,serif;text-align:center;padding:40px;} .cert{max-width:800px;margin:auto;background:white;padding:40px;border:10px solid #EB2030;} h1{color:#EB2030;} h2{color:#2E7D32;}</style>
     </head><body>
     <div class="cert" ${template ? `style="background-image:url('${template}');background-size:cover;"` : ''}>
       <h1>${title}</h1>
